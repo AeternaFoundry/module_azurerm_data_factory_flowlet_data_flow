@@ -48,6 +48,11 @@ Optional:
         - schema_linked_service (optional, block):
             - name (required)
             - parameters (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - transformation (block):
         - dataset (optional, block):
             - name (required)
@@ -121,6 +126,12 @@ EOT
         parameters = optional(map(string))
       }))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
     transformation = optional(list(object({
       dataset = optional(object({
         name       = string

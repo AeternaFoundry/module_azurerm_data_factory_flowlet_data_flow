@@ -97,6 +97,16 @@ resource "azurerm_data_factory_flowlet_data_flow" "data_factory_flowlet_data_flo
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "transformation" {
     for_each = each.value.transformation != null ? each.value.transformation : []
     content {
